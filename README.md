@@ -18,3 +18,11 @@
 UCI：https://archive.ics.uci.edu/ml/datasets/Online+Retail+II
 
 ## 运行依赖
+## 实验可视化结果展示
+![国家订单TOP10](country_top10.png)
+
+![月度销售额变化趋势](month_sale.png)
+
+![RFM用户聚类散点图](rfm_cluster.png)
+
+![关联规则散点图](apriori_rules_plot.png)
