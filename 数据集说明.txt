@@ -1,0 +1,38 @@
+数据集说明文件
+
+一、数据集基本信息
+数据集名称：Online Retail Data Set（跨境电商零售交易数据）
+数据集编号：UCI Machine Learning Repository #352
+数据来源：UCI 机器学习库（公开数据集）
+官方链接：https://archive.ics.uci.edu/dataset/352/online+retail
+同步镜像：https://www.kaggle.com/datasets/carrie1/ecommerce-data
+数据形式：结构化表格（csv / xlsx），一行一条"订单中的一件商品"记录
+数据规模：541 909 条记录，8 个字段，约 45 MB
+时间范围：2010-12-01 至 2011-12-09
+数据主体：英国一家线上礼品与家居装饰品零售商的真实交易流水
+隐私说明：数据已匿名化，仅含匿名客户编号，不含姓名、地址、电话等个人信息
+
+二、字段说明
+InvoiceNo   订单（发票）编号，字符型，同一订单的多件商品共用同一编号
+StockCode   商品编码，字符型
+Description 商品名称，字符型（存在 1 454 条缺失）
+Quantity    购买数量，整型（负值代表退货）
+InvoiceDate 交易时间，日期时间型
+UnitPrice   商品单价（英镑），浮点型（存在负值与零值异常）
+CustomerID  客户编号（匿名），浮点型（缺失 135 080 条）
+Country     客户所在国家，字符型
+
+三、数据质量与预处理说明
+原始数据存在四类问题：客户编号缺失（24.93%）、退货负数量记录、异常负单价记录、商品名缺失。
+本设计预处理规则：剔除 CustomerID 缺失记录 → 剔除 Quantity ≤ 0 记录 → 剔除 UnitPrice ≤ 0 记录
+→ 衍生金额字段 Amount = Quantity × UnitPrice → CustomerID 转整型。
+预处理后保留 397 884 条有效记录（占原始 73.42%），覆盖 4 338 位可识别客户。
+
+四、数据集提交说明
+原始数据集体积较大（约 45 MB），按课程要求不随代码包一并提交，
+可通过上述官方链接或 Kaggle 镜像自行下载，下载后将文件命名为 OnlineRetail.csv
+并与源代码置于同一目录即可运行。
+
+五、运行环境
+Python 3.9 及以上；依赖：pandas、numpy、matplotlib、scikit-learn、mlxtend。
+安装命令：pip install pandas numpy matplotlib scikit-learn mlxtend
